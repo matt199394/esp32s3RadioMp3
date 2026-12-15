@@ -16,7 +16,21 @@ environment sensor, battery monitoring and dual I2S mono amplifiers in stereo se
 - **Clock**: NTP time, temperature/humidity from BME280, battery gauge
 - **Offline friendly**: if no WiFi is found within 15 s at boot, it starts the SD player
   directly and retries the connection in the background
-- Dual-core design: UI (buttons/sensors/display) on Core 0, audio streaming on Core 1
+- Dual-core design (see below): audio streaming and UI run on separate cores
+
+## Dual-core architecture
+
+The firmware takes advantage of **both ESP32-S3 cores**:
+
+- **Core 1** is dedicated to **audio streaming**: it runs `audio.loop()` continuously plus
+  a small request queue, so playback never stutters even while the UI is busy.
+- **Core 0** handles everything else: **graphics** (TFT redraw), **buttons** (with
+  short/long-press detection), **I/O and sensors** (BME280, battery monitor, SD scan),
+  display refresh, WiFi background reconnection and the weather download task.
+
+The two cores communicate through volatile request flags (`reqChangeStation`,
+`reqPlayTrack`, `reqSwitchToSD`, …): the UI core only *requests* an action, the audio
+core *executes* it, keeping decoding timing rock-solid.
 
 ## Hardware
 
