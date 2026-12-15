@@ -42,7 +42,7 @@ environment sensor, battery monitoring and dual I2S mono amplifiers in stereo se
 | I2C (BME280 only) | SDA 8, SCL 7 |
 
 > ⚠️ **Known PCB issue**: due to a footprint mirroring mistake in this board revision,
-> the two **MAX98357A modules must be mounted backwards (rotated 180°)** compared to the
+> the two **MAX98357A modules must be mounted upside-down (flipped over)** compared to the
 > silkscreen. Check the `inside.jpg` photo for the correct orientation: the modules sit
 > upside-down relative to their printed outline, otherwise there is no audio output.
 
